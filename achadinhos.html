@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achadinhos • Entre no grupo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple: #240A3E;
+    --purple-deep: #170625;
+    --magenta: #FF2E7E;
+    --yellow: #FFD400;
+    --teal: #00C7A8;
+    --cream: #FFF6E8;
+    --ink: #1A0E2A;
+    --whatsapp: #25D366;
+    --whatsapp-dark: #1DA851;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    line-height:1.05;
+  }
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--purple-deep);
+    border-bottom:3px solid var(--yellow);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  .logo{
+    color:var(--cream);
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    letter-spacing:0.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo span{color:var(--yellow);}
+  .nav-cta{
+    background:var(--whatsapp);
+    color:#fff;
+    font-weight:700;
+    font-size:14px;
+    padding:10px 18px;
+    border-radius:100px;
+    display:flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .nav-cta:hover{background:var(--whatsapp-dark); transform:translateY(-1px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,45,126,0.35), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(0,199,168,0.25), transparent 45%),
+      var(--purple);
+    color:var(--cream);
+    padding:72px 0 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.25);
+    color:var(--yellow);
+    font-weight:700; font-size:13px; letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:8px 14px; border-radius:100px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"●"; color:var(--magenta); font-size:10px;}
+  .hero h1{
+    font-size:clamp(36px, 5.2vw, 60px);
+    color:var(--cream);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--yellow);
+    -webkit-text-stroke: 1.5px var(--magenta);
+  }
+  .hero p.lead{
+    margin-top:20px;
+    font-size:18px;
+    max-width:480px;
+    color:rgba(255,246,232,0.85);
+    line-height:1.6;
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .btn-whats{
+    background:var(--whatsapp);
+    color:#fff;
+    font-weight:700;
+    font-size:17px;
+    padding:18px 30px;
+    border-radius:100px;
+    display:inline-flex; align-items:center; gap:12px;
+    box-shadow:0 10px 24px rgba(37,211,102,0.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .btn-whats:hover{transform:translateY(-2px) scale(1.02); box-shadow:0 14px 30px rgba(37,211,102,0.45);}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 10px 24px rgba(37,211,102,0.35);}
+    50%{box-shadow:0 10px 30px rgba(37,211,102,0.6);}
+  }
+  .hero-note{font-size:13px; color:rgba(255,246,232,0.6);}
+
+  /* starburst badge - signature element */
+  .starburst-wrap{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    height:280px;
+  }
+  .starburst{
+    width:230px; height:230px;
+    background:var(--yellow);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 15%, 74% 45%, 100% 50%, 74% 55%, 98% 85%, 61% 65%, 50% 100%, 39% 65%, 2% 85%, 26% 55%, 0% 50%, 26% 45%, 2% 15%, 39% 35%);
+    display:flex; align-items:center; justify-content:center;
+    animation:spin 22s linear infinite;
+    position:relative;
+  }
+  .starburst-inner{
+    position:absolute;
+    width:170px; height:170px;
+    border-radius:50%;
+    background:var(--magenta);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    color:#fff;
+    animation:spin-reverse 22s linear infinite;
+  }
+  .starburst-inner .big{font-family:'Anton'; font-size:26px; line-height:1;}
+  .starburst-inner .small{font-family:'Poppins'; font-weight:700; font-size:11.5px; letter-spacing:1px; margin-top:4px; padding:0 8px;}
+  @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  @keyframes spin-reverse{from{transform:rotate(0deg);} to{transform:rotate(-360deg);}}
+  @media (prefers-reduced-motion: reduce){
+    .starburst, .starburst-inner, .btn-whats{animation:none;}
+  }
+
+  /* ---------- PAIN ---------- */
+  .pain{padding:80px 0 60px;}
+  .section-head{text-align:center; margin-bottom:44px;}
+  .section-head .tag-label{
+    display:inline-block;
+    background:var(--purple);
+    color:var(--yellow);
+    font-weight:700; font-size:12px; letter-spacing:2px;
+    text-transform:uppercase;
+    padding:6px 14px; border-radius:6px;
+    margin-bottom:16px;
+  }
+  .section-head h2{font-size:clamp(24px,3.4vw,36px); color:var(--ink); max-width:640px; margin:0 auto;}
+  .pain-list{
+    max-width:640px; margin:0 auto;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .pain-item{
+    display:flex; align-items:flex-start; gap:14px;
+    background:#fff;
+    border:2px solid var(--ink);
+    border-radius:14px;
+    padding:18px 20px;
+    box-shadow:5px 5px 0 var(--ink);
+    font-size:15.5px;
+    line-height:1.5;
+  }
+  .pain-item .x{
+    flex:none;
+    width:26px; height:26px;
+    border-radius:50%;
+    background:var(--magenta);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:14px;
+  }
+
+  /* ---------- SOLUTION ---------- */
+  .solution{
+    background:var(--purple);
+    color:var(--cream);
+    padding:80px 0;
+  }
+  .solution .section-head .tag-label{background:var(--yellow); color:var(--purple-deep);}
+  .solution .section-head h2{color:var(--cream);}
+  .solution-text{max-width:640px; margin:0 auto; text-align:center; font-size:16.5px; line-height:1.75; color:rgba(255,246,232,0.85);}
+  .solution-text strong{color:var(--yellow);}
+
+  /* ---------- BENEFITS ---------- */
+  .benefits{padding:80px 0;}
+  .benefit-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+  }
+  .benefit-chip{
+    background:#fff;
+    border:3px solid var(--ink);
+    border-radius:16px;
+    padding:24px 20px;
+    box-shadow:6px 6px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+    font-size:14.5px;
+    line-height:1.5;
+    font-weight:600;
+  }
+  .benefit-chip:hover{transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--ink);}
+  .benefit-chip .emoji{font-size:28px; margin-bottom:10px; display:block;}
+  .benefit-chip:nth-child(odd){transform:rotate(-1deg);}
+  .benefit-chip:nth-child(even){transform:rotate(1deg);}
+  .benefit-chip:nth-child(odd):hover{transform:rotate(-1deg) translate(-3px,-3px);}
+  .benefit-chip:nth-child(even):hover{transform:rotate(1deg) translate(-3px,-3px);}
+
+  /* ---------- OFFER ---------- */
+  .offer{
+    padding:20px 0 80px;
+  }
+  .offer-card{
+    max-width:560px; margin:0 auto;
+    background:#fff;
+    border:3px solid var(--ink);
+    border-radius:24px;
+    padding:40px;
+    text-align:center;
+    box-shadow:10px 10px 0 var(--teal);
+  }
+  .offer-card h3{font-size:22px; margin-bottom:20px;}
+  .offer-list{list-style:none; text-align:left; display:flex; flex-direction:column; gap:12px; margin-bottom:24px;}
+  .offer-list li{display:flex; gap:10px; font-size:15px; align-items:flex-start;}
+  .offer-list li::before{content:"✓"; color:var(--teal); font-weight:800;}
+  .offer-price{
+    font-family:'Anton'; font-size:30px; color:var(--magenta);
+    border-top:2px dashed var(--ink); padding-top:18px; margin-top:6px;
+  }
+
+  /* ---------- PROOF (honest placeholder) ---------- */
+  .proof{padding:20px 0 80px;}
+  .proof-note{
+    max-width:640px; margin:0 auto;
+    text-align:center;
+    background:rgba(0,199,168,0.1);
+    border:2px dashed var(--teal);
+    border-radius:16px;
+    padding:24px;
+    font-size:14.5px;
+    color:#256;
+    line-height:1.6;
+  }
+  .proof-note strong{color:var(--ink);}
+
+  /* ---------- OBJECTIONS ---------- */
+  .objections{
+    background:var(--purple);
+    color:var(--cream);
+    padding:80px 0;
+  }
+  .objections .section-head .tag-label{background:var(--yellow); color:var(--purple-deep);}
+  .objections .section-head h2{color:var(--cream);}
+  .obj-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+    max-width:800px; margin:0 auto;
+  }
+  .obj-item{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:16px;
+    padding:26px 22px;
+  }
+  .obj-item h4{font-size:16px; color:var(--yellow); margin-bottom:10px;}
+  .obj-item p{font-size:14.5px; line-height:1.6; color:rgba(255,246,232,0.8);}
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:80px 0 90px;}
+  .faq-wrap{max-width:680px; margin:0 auto;}
+  .faq-item{
+    border-bottom:2px solid var(--ink);
+    padding:20px 0;
+  }
+  .faq-item summary{
+    cursor:pointer;
+    font-weight:700;
+    font-size:16px;
+    list-style:none;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:"+";
+    font-family:'Anton';
+    font-size:22px;
+    color:var(--magenta);
+    transition:transform .2s ease;
+  }
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{margin-top:12px; font-size:14.5px; color:#555; line-height:1.6;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{
+    background:var(--magenta);
+    color:#fff;
+    padding:80px 0 50px;
+    text-align:center;
+  }
+  .final h2{font-size:clamp(26px,3.8vw,38px);}
+  .final p.tease{margin:16px auto 30px; max-width:480px; opacity:0.95; font-size:16px;}
+  .final .btn-whats{background:var(--whatsapp); box-shadow:0 10px 24px rgba(0,0,0,0.25);}
+  .final .ps{
+    max-width:480px; margin:30px auto 0;
+    font-size:13.5px; opacity:0.85; line-height:1.6;
+  }
+
+  footer{
+    background:var(--purple-deep);
+    color:rgba(255,246,232,0.55);
+    text-align:center;
+    padding:28px 0;
+    font-size:13px;
+  }
+
+  /* floating button */
+  .floating-btn{
+    position:fixed;
+    bottom:22px; right:22px;
+    background:var(--whatsapp);
+    color:#fff;
+    width:60px; height:60px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    z-index:60;
+    transition:transform .15s ease;
+  }
+  .floating-btn:hover{transform:scale(1.08);}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr; text-align:center;}
+    .hero p.lead{margin-left:auto; margin-right:auto;}
+    .hero-actions{justify-content:center;}
+    .obj-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">🛍️ ACHADINHOS<span>.</span></div>
+    <a href="https://chat.whatsapp.com/G3g2Slxmzd4AyR7TxlUBmm" class="nav-cta">
+      Entrar no grupo
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Grupo fechado de achadinhos grátis</div>
+      <h1>🔥 Achadinhos <em>somem</em> em minutos</h1>
+      <p class="lead">Entre agora e receba ofertas relâmpago antes que acabem. 100% grátis, direto no seu WhatsApp.</p>
+      <div class="hero-actions">
+        <a href="https://chat.whatsapp.com/G3g2Slxmzd4AyR7TxlUBmm" class="btn-whats">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h0a7.94 7.94 0 007.94-7.94 7.9 7.9 0 00-2.4-5.64zm-5.55 12.2h0a6.58 6.58 0 01-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1112.28-3.5 6.6 6.6 0 01-6.69 6.6zm3.6-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.4 5.4 0 01-1.6-.99 6 6 0 01-1.1-1.37c-.12-.2 0-.3.09-.4s.2-.23.29-.35.13-.2.2-.33a.36.36 0 000-.35c-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.38a.72.72 0 00-.53.25 2.2 2.2 0 00-.68 1.63c0 .96.7 1.89.8 2.02.1.13 1.38 2.1 3.34 2.95a11 11 0 001.11.41c.47.15.9.13 1.24.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.04-.09-.18-.14-.38-.24z"/></svg>
+          Entrar no grupo agora
+        </a>
+      </div>
+      <div class="hero-note">Grátis • Sem spam</div>
+    </div>
+    <div class="starburst-wrap">
+      <div class="starburst">
+        <div class="starburst-inner">
+          <div class="big">GRÁTIS</div>
+          <div class="small">CUPONS E OFERTAS RELÂMPAGO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag-label">Isso já aconteceu com você?</span>
+      <h2>Você já perdeu aquele achadinho porque viu tarde demais</h2>
+    </div>
+    <div class="pain-list">
+      <div class="pain-item"><span class="x">×</span>Viu um produto baratinho, foi comprar depois e o preço já tinha voltado ao normal.</div>
+      <div class="pain-item"><span class="x">×</span>Amigo mandou print de uma promoção incrível que você "chegou tarde".</div>
+      <div class="pain-item"><span class="x">×</span>Perde tempo pesquisando preço em mil lugares diferentes.</div>
+      <div class="pain-item"><span class="x">×</span>Acha que só "gente com sorte" acha esse tipo de achadinho.</div>
+      <div class="pain-item"><span class="x">×</span>Cansou de seguir página que só posta e não avisa nada de verdade.</div>
+    </div>
+  </div>
+</section>
+
+<section class="solution">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag-label">Como funciona</span>
+      <h2>Simples assim</h2>
+    </div>
+    <p class="solution-text">
+      Assim que aparece um achadinho de verdade — <strong>cupom, frete grátis, queima de estoque</strong> — a gente manda direto pro grupo. Você recebe a notificação no WhatsApp e decide na hora se quer aproveitar.
+      <br><br>
+      Nada de esperar post no feed ou torcer pro algoritmo mostrar pra você. É direto, sem intermediário.
+    </p>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag-label">O que você ganha</span>
+      <h2>Vantagens de estar dentro</h2>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-chip"><span class="emoji">⚡</span>Você é avisado na hora que sai um achadinho, sem precisar ficar procurando.</div>
+      <div class="benefit-chip"><span class="emoji">💰</span>Vai economizar em compras que já ia fazer de qualquer jeito.</div>
+      <div class="benefit-chip"><span class="emoji">🆓</span>Acesso 100% gratuito, sem pegadinha.</div>
+      <div class="benefit-chip"><span class="emoji">🔕</span>Só entra quem quer receber essas ofertas — sem spam de assunto aleatório.</div>
+      <div class="benefit-chip"><span class="emoji">🙌</span>Você decide o que comprar, sem pressão — só recebe a informação em primeira mão.</div>
+    </div>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <div class="offer-card">
+      <h3>O que tá incluso</h3>
+      <ul class="offer-list">
+        <li>Acesso ao grupo de achadinhos</li>
+        <li>Avisos de cupons e ofertas relâmpago</li>
+        <li>Sem mensalidade, sem taxa de entrada</li>
+      </ul>
+      <div class="offer-price">Entrada gratuita e exclusiva</div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <div class="proof-note">
+      <strong>Grupo em crescimento:</strong> centenas de pessoas já estão aproveitando os achadinhos. Assim que os primeiros depoimentos chegarem, esse espaço vira uma prova real — vale registrar prints e mensagens dos primeiros membros.
+    </div>
+  </div>
+</section>
+
+<section class="objections">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag-label">Antes que você pergunte</span>
+      <h2>Dúvidas mais comuns</h2>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-item">
+        <h4>Mas isso é golpe?</h4>
+        <p>Não pedimos cartão, senha ou qualquer dado de pagamento. É só um grupo de avisos — você entra, vê as ofertas e decide se quer comprar.</p>
+      </div>
+      <div class="obj-item">
+        <h4>Vou ser bombardeado de mensagem?</h4>
+        <p>Só mandamos quando tem achadinho de verdade. Nada de spam nem mensagem toda hora.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag-label">Perguntas frequentes</span>
+      <h2>Ainda com dúvida?</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq-item">
+        <summary>O grupo é grátis mesmo?</summary>
+        <p>Sim, 100% gratuito, sem pegadinha.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Vou receber mensagem toda hora?</summary>
+        <p>Não. Só quando sai um achadinho de verdade.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Preciso comprar alguma coisa pra ficar no grupo?</summary>
+        <p>Não, a entrada é livre e você decide o que quer comprar (ou não).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como funciona o acesso?</summary>
+        <p>Você clica no botão, é redirecionado direto pro WhatsApp e entra no grupo na hora.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso sair quando quiser?</summary>
+        <p>Sim, sem burocracia nenhuma.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Enquanto você pensa, o achadinho de agora já pode ter acabado</h2>
+    <p class="tease">Entre no grupo agora e nunca mais perca uma oferta relâmpago.</p>
+    <a href="https://chat.whatsapp.com/G3g2Slxmzd4AyR7TxlUBmm" class="btn-whats">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h0a7.94 7.94 0 007.94-7.94 7.9 7.9 0 00-2.4-5.64zm-5.55 12.2h0a6.58 6.58 0 01-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1112.28-3.5 6.6 6.6 0 01-6.69 6.6zm3.6-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.4 5.4 0 01-1.6-.99 6 6 0 01-1.1-1.37c-.12-.2 0-.3.09-.4s.2-.23.29-.35.13-.2.2-.33a.36.36 0 000-.35c-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.38a.72.72 0 00-.53.25 2.2 2.2 0 00-.68 1.63c0 .96.7 1.89.8 2.02.1.13 1.38 2.1 3.34 2.95a11 11 0 001.11.41c.47.15.9.13 1.24.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.04-.09-.18-.14-.38-.24z"/></svg>
+      Quero entrar agora
+    </a>
+    <p class="ps">PS: É grátis, é rápido e você pode sair quando quiser. O único risco aqui é continuar de fora e perder o próximo achadinho.</p>
+  </div>
+</section>
+
+<footer>
+  Achadinhos • Feito com carinho para quem ama uma promoção boa
+</footer>
+
+<a href="https://chat.whatsapp.com/G3g2Slxmzd4AyR7TxlUBmm" class="floating-btn" aria-label="Entrar no grupo do WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h0a7.94 7.94 0 007.94-7.94 7.9 7.9 0 00-2.4-5.64zm-5.55 12.2h0a6.58 6.58 0 01-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1112.28-3.5 6.6 6.6 0 01-6.69 6.6zm3.6-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.4 5.4 0 01-1.6-.99 6 6 0 01-1.1-1.37c-.12-.2 0-.3.09-.4s.2-.23.29-.35.13-.2.2-.33a.36.36 0 000-.35c-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.38a.72.72 0 00-.53.25 2.2 2.2 0 00-.68 1.63c0 .96.7 1.89.8 2.02.1.13 1.38 2.1 3.34 2.95a11 11 0 001.11.41c.47.15.9.13 1.24.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.04-.09-.18-.14-.38-.24z"/></svg>
+</a>
+
+</body>
+</html>
